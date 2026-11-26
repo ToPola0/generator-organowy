@@ -18,7 +18,7 @@ function cents(f,f0){return 1200*Math.log2(f/f0);}
 for(let n=0;n<12;n++) $('note').add(new Option(names[n],n,n===9,n===9));
 for(let o=0;o<=8;o++) $('oct').add(new Option(o,o,o===4,o===4));
 let ctx=null,osc=null,gain=null,starting=false,revision=0,current=null;
-function volume(){return .65*($('vol').valueAsNumber/100)**1.5;}
+function volume(){return .99*($('vol').valueAsNumber/100)**1.5;}
 function stopTone(){revision++;if(osc){const old=osc,g=gain; const t=ctx.currentTime;g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,.012);old.stop(t+.08);old.onended=()=>{old.disconnect();g.disconnect();};osc=null;gain=null;} $('stop').disabled=true;$('play').disabled=!current||starting;$('status').textContent='Ton zatrzymany.';}
 function read(){const f=$('base').valueAsNumber,t0=$('ref').valueAsNumber,t=$('temp').valueAsNumber;return [f,t0,t].every(Number.isFinite)&&f>=300&&f<=600&&t0>=-30&&t0<=60&&t>=-30&&t<=60?{f,t0,t}:null;}
 function render(){const v=read();$('error').hidden=!!v;if(!v){current=null;stopTone();$('result').textContent='—';$('meta').textContent='';$('temps').textContent='' ;$('notes').textContent='' ;return;}
